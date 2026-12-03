@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قطرة | Qatra</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0E2A3B"><meta name="author" content="Gerges Mina"><meta name="copyright" content="© Gerges Mina">
+<style>
+:root{--ink:#0E2A3B;--aq:#2FB5C9;--bg:#EAF6F8;--cd:#fff;--w:#E4572E;--m:#5b7584;--ln:#cfe4ea;--ok:#2e9e6a}
+@media(prefers-color-scheme:dark){:root{--ink:#EAF6F8;--bg:#0A1B26;--cd:#10303f;--m:#9ab7c4;--ln:#1d4558}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;padding-top:env(safe-area-inset-top)}
+main{max-width:520px;margin:auto;padding:14px 14px 100px}
+header{display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:24px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;color:inherit}
+.l{background:var(--cd);padding:6px 14px;border:1px solid var(--ln)}
+.c{background:var(--cd);border-radius:18px;padding:16px;margin-top:12px;border:1px solid var(--ln)}
+h2{font-size:17px;margin:0 0 8px}.m{color:var(--m);font-size:14px;line-height:1.7}.big{font-size:38px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.a{background:var(--bg);padding:12px 6px;border:1px solid var(--ln);text-align:center}.a b{display:block;color:var(--aq)}
+.r{display:flex;gap:8px;margin-top:8px}.r>*{min-width:0}
+input,select{flex:1;font:inherit;padding:11px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);width:100%}
+.go{background:var(--ink);color:var(--bg);padding:11px 16px;white-space:nowrap}
+.bar{height:12px;background:var(--ln);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--aq)}
+.bs{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px}.bs div{flex:1;text-align:center;font-size:11px;color:var(--m)}.bs i{display:block;background:var(--aq);border-radius:4px 4px 0 0;min-height:2px}.bs i.o{background:var(--w)}
+.al{background:#E4572E22;border:1px solid var(--w);border-radius:14px;padding:12px;margin-top:12px;line-height:1.7}
+.ok{background:#2e9e6a22;border:1px solid var(--ok)}
+.bub{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:10px 14px;flex:1;line-height:1.7}
+.bd{opacity:.3;text-align:center;font-size:13px}.bd.on{opacity:1}.bd span{font-size:30px;display:block}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--cd);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;padding:10px 2px;font-size:12px;color:var(--m)}nav button.on{color:var(--aq);font-weight:700}nav span{display:block;font-size:20px}
+label{display:block;font-size:13px;color:var(--m);margin-top:8px}
+.chat p{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--bg);line-height:1.7}.chat p.u{background:var(--aq);color:#06222c}
+footer{text-align:center;margin-top:22px;font-size:13px;color:var(--m)}.k{background:none;text-decoration:underline;color:var(--m)}
+:focus-visible{outline:3px solid var(--aq);outline-offset:2px}
+</style></head><body><main>
+<header><h1>💧 <span id="ti"></span></h1><button class="l" data-a="lang" id="lb"></button></header>
+<div id="v"></div>
+<footer>© 2026 Gerges Mina<br><button class="k" data-a="reset" id="rs"></button></footer></main>
+<nav id="nv"></nav>
+<script>
+const D={app:['قطرة','Qatra'],h:['الرئيسية','Home'],lk:['التسريب','Leaks'],cl:['حاسبات','Tools'],pl:['إنجازاتي','Play'],ln:['تعلّم','Learn'],
+L:['لتر','L'],add:['سجّل استهلاكك','Log usage'],ab:['إضافة','Add'],sv:['حفظ','Save'],am:['كمية باللتر','Liters'],
+mr:['قراءة العداد (م³)','Meter reading (m³)'],mrn:['أدخل قراءة العداد، والفرق عن القراءة السابقة يتسجل تلقائياً.','Enter your meter reading; the change since last reading is logged.'],
+goal:['الهدف اليومي (لتر)','Daily goal (L)'],mem:['عدد أفراد الأسرة','Household members'],
+wk:['7 أيام','7 days'],mo:['30 يوم','30 days'],
+hp:['أنا مبسوطة! استهلاكك ممتاز 😄','So happy! Great usage 😄'],hm:['قربت من الهدف، خفّف شوية 😟','Near your goal, ease off 😟'],hs:['زعلانة.. عدّيت الهدف 😢','Sad... over goal 😢'],
+spk:['تنبيه: استهلاكك النهاردة أعلى من المعتاد بنسبة','Alert: today is above your normal by'],spk2:['ممكن يكون فيه تسريب، افحص الحنفيات والخزان والسيفون.','Could be a leak. Check taps, tank and toilet.'],
+avg:['متوسط الأسرة المصرية تقديرياً','Estimated Egyptian household average'],you:['استهلاكك المتوسط','Your average'],
+lt:['اختبار العداد الثابت','Fixed meter test'],ls:['1) اقفل كل الحنفيات وماتستخدمش مياه. 2) سجّل قراءة العداد. 3) استنى 30 دقيقة أو أكتر وسجّل قراءة تانية.','1) Close all taps, use no water. 2) Record the meter. 3) Wait 30+ min and record again.'],
+l1:['سجّل القراءة الأولى','Save first reading'],l2:['القراءة التانية (م³)','Second reading (m³)'],l3:['احسب','Check'],
+lbad:['العداد اتحرك: فيه تسريب! افحص الأماكن تحت.','Meter moved: you have a leak! Check below.'],lgood:['العداد ثابت: مفيش تسريب واضح 👏','Meter steady: no obvious leak 👏'],lw:['القراءة الأولى محفوظة. ارجع بعد 30 دقيقة.','First reading saved. Come back in 30 min.'],
+ins:['فاحص الأماكن','Place inspector'],
+ic:[['السيفون: حط نقطة لون في الخزان وانتظر 10 دقايق. لو ظهرت في الحوض فيه تسريب.','Toilet: drop food colour in the tank; if it shows in the bowl after 10 min, it leaks.'],['الحنفيات: أي نقطة بتنقط؟ نقطة كل ثانية ≈ 10 لتر في اليوم.','Taps: any drip? One drip/second ≈ 10 L a day.'],['الخزان: هل بيفيض أو الطوّاف مظبوط؟','Tank: does it overflow? Is the float set right?'],['المواسير والوصلات: أي رطوبة أو بقع على الحيطة؟','Pipes: any damp or wall stains?']],
+fp:['بصمة المياه','Water footprint'],fq:[['دش في اليوم','Showers/day'],['دقايق الدش','Shower minutes'],['مرات السيفون','Flushes/day'],['غسيل أطباق باليد','Hand dish washes/day'],['غسالة في الأسبوع','Laundry loads/week']],
+fr:['استهلاكك التقريبي يومياً:','Your approx. daily use:'],
+mn:['حاسبة الفلوس','Money calculator'],bl:['فاتورة المياه الشهرية (جنيه)','Monthly bill (EGP)'],sp:['نسبة التوفير %','Saving %'],mres:['هتوفر في السنة تقريباً:','You could save per year:'],
+wf:['سؤال: لو عملت كده؟','What if?'],
+w:[['قفلت الحنفية وقت تنظيف الأسنان','Tap off while brushing',600],['صلّحت حنفية بتنقط','Fixed a dripping tap',300],['قللت الدش دقيقتين','2 minutes shorter shower',540],['شغّلت الغسالة بحمولة كاملة فقط','Full loads only',400]],
+wr:['توفير في الشهر:','Monthly saving:'],wb:['زجاجة مياه (1.5 لتر)','bottles of 1.5 L'],
+pts:['نقاطك','Points'],lv:[['مبتدئ','Beginner'],['موفّر','Saver'],['بطل المياه','Water hero']],tr:['شجرتك','Your tree'],
+bg:[['🥇','أول تسجيل','First log'],['🌿','3 أيام موفرة','3 saving days'],['🔍','اختبرت التسريب','Leak test'],['🧮','استخدمت الحاسبة','Used calculator'],['🏅','10 تسجيلات','10 logs']],
+sc:['وضع المدرسة','School mode'],sn:['اسم المدرسة','School name'],cn:['اسم الفصل','Class name'],cs:['لترات وفّرها الفصل','Liters saved'],sch:['تحدي الفصول: سجّل نتيجة كل فصل وشوف مين الأول. (محفوظ على جهازك فقط)','Class challenge: record each class and see who leads. (Saved on this device only)'],
+tip:['نصيحة اليوم','Tip of the day'],
+tips:[['قفل الحنفية وقت تنظيف الأسنان يوفر نحو 10 لتر.','Turning off the tap while brushing saves about 10 L.'],['تسريب بسيط قد يضيّع أكثر من 20 لتر يومياً.','A small leak can waste 20+ L a day.'],['شغّل الغسالة بحمولة كاملة فقط.','Run the washing machine full only.'],['دش 5 دقايق أوفر من البانيو.','A 5-minute shower beats a bath.'],['اسقِ النباتات بدري أو بليل لتقليل التبخر.','Water plants early or late to cut evaporation.']],
+nl:['مصر والنيل','Egypt & the Nile'],nf:['مصر بتعتمد على النيل في أغلب مياهها، وحصتها حوالي 55.5 مليار م³ في السنة، ونصيب الفرد بيقل مع زيادة السكان. كل لتر بنوفره بيفرق. (أرقام تقريبية)','Egypt relies on the Nile for most of its water (share ≈ 55.5 billion m³/year) and per-person share keeps falling as population grows. Every litre counts. (Approximate figures)'],
+as:['اسأل مساعد قطرة','Ask Qatra assistant'],ap:['اكتب سؤالك','Type your question'],
+ans:[[/فاتور|bill/i,['الفاتورة بتزيد غالباً من تسريب خفي أو عادات يومية. اعمل اختبار العداد الثابت من تبويب التسريب.','Bills usually rise from hidden leaks or daily habits. Run the fixed meter test in the Leaks tab.']],[/حنفي|تسر|leak|tap/i,['اقفل كل الحنفيات وسجّل قراءة العداد، واستنى 30 دقيقة. لو اتحرك فيه تسريب.','Close all taps, note the meter, wait 30 min. If it moves, you have a leak.']],[/وفر|save|قلل/i,['قفل الحنفية وقت التفريش، دش أقصر، غسالة كاملة، وإصلاح التنقيط.','Tap off while brushing, shorter showers, full loads, fix drips.']],[/نيل|nile/i,['النيل هو المصدر الرئيسي لمياه مصر، فالتوفير مسؤولية الكل.','The Nile is Egypt\u2019s main water source, so saving is everyone\u2019s job.']],[/دش|shower/i,['الدش 5 دقايق بيستهلك أقل من البانيو بكتير.','A 5-min shower uses far less than a bath.']]],
+dn:['مش فاهم سؤالك، جرّب: الفاتورة، التسريب، التوفير، النيل.','Not sure; try: bill, leak, saving, Nile.'],
+sh:['شارك تقرير الأسبوع','Share weekly report'],rp:['تقرير قطرة الأسبوعي','Qatra weekly report'],tot:['إجمالي','Total'],ud:['أيام تحت الهدف','Days under goal'],
+cf:['مسح كل البيانات؟','Clear all data?'],rs:['مسح كل البيانات','Clear all data'],cp:['تم نسخ التقرير','Report copied'],
+q:[['دش',60,'Shower'],['أطباق',20,'Dishes'],['غسالة',70,'Laundry'],['سيفون',9,'Flush'],['وضوء',6,'Wudu'],['ري نباتات',15,'Plants']]};
+const $=s=>document.querySelector(s);let S;try{S=JSON.parse(localStorage.getItem('qatra'))}catch(e){}
+S=Object.assign({lang:'ar',goal:600,n:4,log:{},tab:'h',range:7,leak:null,lres:'',badges:{},cls:[],school:'',nl:0,calc:0,chat:[],ms:null},S||{});
+const sv=()=>{try{localStorage.setItem('qatra',JSON.stringify(S))}catch(e){}};
+const I=()=>S.lang=='ar'?0:1,t=k=>D[k][I()],e=a=>a[I()];
+const dk=o=>{const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);d.setDate(d.getDate()-o);return d.toISOString().slice(0,10)};
+const val=o=>S.log[dk(o)]||0,tv=()=>val(0);
+const under=()=>Object.values(S.log).filter(v=>v>0&&v<=S.goal).length;
+const pts=()=>under()*10+S.nl*2+(S.badges.leak?30:0)+(S.calc?10:0);
+const lvl=()=>{const p=pts();return D.lv[p<100?0:p<300?1:2]};
+const tree=()=>['🌱','🌿','🌳','🌴'][Math.min(3,[0,3,7,14].filter(n=>under()>=n).length-1)];
+function avgPrev(){const a=[1,2,3,4,5,6,7].map(val).filter(v=>v>0);return a.length?a.reduce((x,y)=>x+y)/a.length:0}
+function mascot(m){const mo=m==0?'M-14 8Q0 26 14 8':m==1?'M-12 16H12':'M-14 22Q0 6 14 22',c=m==2?'#7aa7b5':'#2FB5C9';
+return`<svg width="84" height="96" viewBox="-50 -10 100 112"><path d="M0 0C-30 40-44 58-44 72a44 44 0 0 0 88 0C44 58 30 40 0 0z" fill="${c}"/><circle cx="-15" cy="58" r="5" fill="#0E2A3B"/><circle cx="15" cy="58" r="5" fill="#0E2A3B"/><path transform="translate(0 52)" d="${mo}" stroke="#0E2A3B" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
+const V={
+h(){const g=S.goal,x=tv(),p=Math.min(100,x/g*100),m=x>g?2:x>g*.8?1:0,pa=avgPrev(),sp=pa>0&&x>pa*1.4,days=[...Array(S.range)].map((_,i)=>S.range-1-i),mx=Math.max(g,...days.map(val)),
+av=[...Array(7)].map((_,i)=>val(i)).filter(v=>v>0),mine=av.length?Math.round(av.reduce((a,b)=>a+b)/av.length):0,eg=200*S.n;
+return`<div class="c"><div class="r" style="align-items:center;margin:0">${mascot(m)}<div class="bub">${[t('hp'),t('hm'),t('hs')][m]}</div></div>
+<div style="text-align:center;margin-top:8px"><span class="big">${x}</span> <span class="m">${t('L')} / ${g}</span></div><div class="bar"><i style="width:${p}%;${x>g?'background:var(--w)':''}"></i></div></div>
+${sp?`<div class="al">⚠️ ${t('spk')} ${Math.round((x/pa-1)*100)}%. ${t('spk2')}</div>`:''}
+<div class="c"><h2>${t('add')}</h2><div class="g3">${D.q.map(([a,v,b])=>`<button class="a" data-a="add" data-v="${v}">${I()?b:a}<b>+${v}</b></button>`).join('')}</div>
+<div class="r"><input id="cu" type="number" min="1" inputmode="numeric" placeholder="${t('am')}"><button class="go" data-a="addc">${t('ab')}</button></div></div>
+<div class="c"><h2>${t('mr')}</h2><p class="m" style="margin:0">${t('mrn')}${S.ms!=null?' ('+S.ms+')':''}</p><div class="r"><input id="mt" type="number" step="0.001" inputmode="decimal"><button class="go" data-a="meter">${t('sv')}</button></div></div>
+<div class="c"><div class="r" style="margin:0"><button class="a" style="flex:1;${S.range==7?'border-color:var(--aq)':''}" data-a="range" data-v="7">${t('wk')}</button><button class="a" style="flex:1;${S.range==30?'border-color:var(--aq)':''}" data-a="range" data-v="30">${t('mo')}</button></div>
+<div class="bs">${days.map(o=>{const v=val(o);return`<div><i class="${v>g?'o':''}" style="height:${v/mx*90}px"></i>${S.range==7?new Date(dk(o)).toLocaleDateString(S.lang,{weekday:'narrow'}):''}</div>`}).join('')}</div>
+<p class="m">${t('you')}: <b>${mine}</b> ${t('L')} · ${t('avg')}: <b>${eg}</b> ${t('L')} ${mine&&mine<=eg?'👏':''}</p></div>
+<div class="c"><label>${t('goal')}</label><div class="r"><input id="go" type="number" min="10" value="${g}"><button class="go" data-a="goal">${t('sv')}</button></div>
+<label>${t('mem')}</label><div class="r"><input id="me" type="number" min="1" value="${S.n}"><button class="go" data-a="mem">${t('sv')}</button></div>
+<div class="r"><button class="go" style="flex:1" data-a="share">${t('sh')}</button></div></div>`},
+l(){const r=S.lres;return`<div class="c"><h2>${t('lt')}</h2><p class="m">${t('ls')}</p>
+${S.leak?`<p class="m"><b>${t('lw')}</b> (${S.leak})</p><div class="r"><input id="l2" type="number" step="0.001" inputmode="decimal" placeholder="${t('l2')}"><button class="go" data-a="l2">${t('l3')}</button></div>`:`<div class="r"><input id="l1" type="number" step="0.001" inputmode="decimal"><button class="go" data-a="l1">${t('l1')}</button></div>`}
+${r?`<div class="al ${r=='ok'?'ok':''}">${r=='ok'?t('lgood'):t('lbad')}</div>`:''}</div>
+<div class="c"><h2>${t('ins')}</h2>${D.ic.map(a=>`<label style="display:flex;gap:8px;color:var(--ink);font-size:15px;line-height:1.6"><input type="checkbox" style="width:22px;flex:none">${e(a)}</label>`).join('')}</div>`},
+c(){return`<div class="c"><h2>${t('fp')}</h2>${D.fq.map((q,i)=>`<label>${e(q)}</label><input class="fi" type="number" min="0" value="${[1,5,5,2,3][i]}">`).join('')}
+<div class="r"><button class="go" style="flex:1" data-a="fp">${t('fp')}</button></div><p class="m" id="fo"></p></div>
+<div class="c"><h2>${t('mn')}</h2><label>${t('bl')}</label><input id="bl" type="number" value="100"><label>${t('sp')}</label><input id="sp" type="number" value="20">
+<div class="r"><button class="go" style="flex:1" data-a="mn">${t('mn')}</button></div><p class="m" id="mo2"></p></div>
+<div class="c"><h2>${t('wf')}</h2><select id="ws">${D.w.map((w,i)=>`<option value="${i}">${e(w)}</option>`).join('')}</select><div class="r"><button class="go" style="flex:1" data-a="wf">${t('wf')}</button></div><p class="m" id="wo"></p></div>`},
+p(){const sc=[...S.cls].sort((a,b)=>b.v-a.v);return`<div class="c" style="text-align:center"><div style="font-size:64px">${tree()}</div><div class="big">${pts()}</div><div class="m">${t('pts')} · ${e(lvl())}</div></div>
+<div class="c"><div class="g3">${D.bg.map(([i,a,b],n)=>`<div class="bd ${[S.nl>0,under()>=3,S.badges.leak,S.calc,S.nl>=10][n]?'on':''}"><span>${i}</span>${I()?b:a}</div>`).join('')}</div></div>
+<div class="c"><h2>🏫 ${t('sc')}</h2><p class="m">${t('sch')}</p><label>${t('sn')}</label><input id="sc" value="${S.school}" onchange="S.school=this.value;sv()">
+<div class="r"><input id="cn" placeholder="${t('cn')}"><input id="cv" type="number" placeholder="${t('cs')}"><button class="go" data-a="cls">${t('ab')}</button></div>
+${sc.map((c,i)=>`<p style="margin:8px 0">${['🥇','🥈','🥉'][i]||'▫️'} <b>${c.n}</b> — ${c.v} ${t('L')}</p>`).join('')}</div>`},
+k(){return`<div class="c"><h2>💡 ${t('tip')}</h2><p class="m" style="margin:0;font-size:16px">${e(D.tips[new Date().getDate()%5])}</p></div>
+<div class="c"><h2>🌍 ${t('nl')}</h2><p class="m" style="margin:0">${t('nf')}</p></div>
+<div class="c chat"><h2>🤖 ${t('as')}</h2>${S.chat.map(m=>`<p class="${m.u?'u':''}">${m.x}</p>`).join('')}<div class="r"><input id="ci" placeholder="${t('ap')}"><button class="go" data-a="ch">${t('ab')}</button></div></div>`}};
+const T=[['h','💧'],['l','🔍'],['c','🧮'],['p','🏆'],['k','📚']];
+const tabN={h:'h',l:'lk',c:'cl',p:'pl',k:'ln'};
+function R(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
+$('#ti').textContent=t('app');$('#lb').textContent=S.lang=='ar'?'English':'عربي';$('#rs').textContent=t('rs');
+$('#nv').innerHTML=T.map(([k,i])=>`<button class="${S.tab==k?'on':''}" data-a="tab" data-v="${k}"><span>${i}</span>${t(tabN[k])}</button>`).join('');$('#v').innerHTML=V[S.tab]()}
+const num=id=>+$(id).value;
+function add(v){v=+v;if(!(v>0))return;const k=dk(0);S.log[k]=(S.log[k]||0)+v;S.nl++;sv();R()}
+const A={tab(v){S.tab=v;sv();R()},lang(){S.lang=I()?'ar':'en';sv();R()},add:add,addc(){add(num('#cu'))},range(v){S.range=+v;sv();R()},
+goal(){if(num('#go')>=10){S.goal=num('#go');sv();R()}},mem(){if(num('#me')>=1){S.n=num('#me');sv();R()}},
+meter(){const v=num('#mt');if(!(v>0))return;if(S.ms!=null&&v>S.ms)add((v-S.ms)*1000);S.ms=v;sv();R()},
+l1(){const v=num('#l1');if(v>0){S.leak=v;S.lres='';sv();R()}},
+l2(){const v=num('#l2');if(!(v>0))return;S.lres=v>S.leak?'bad':'ok';if(S.lres=='ok')S.badges.leak=1;S.leak=null;sv();R()},
+fp(){const a=[...document.querySelectorAll('.fi')].map(x=>+x.value||0),l=Math.round(a[0]*a[1]*9+a[2]*9+a[3]*20+a[4]*70/7+10);S.calc=1;sv();$('#fo').innerHTML=`${t('fr')} <b>${l}</b> ${t('L')} · ${l*30} ${t('L')}/30`},
+mn(){S.calc=1;sv();$('#mo2').innerHTML=`${t('mres')} <b>${Math.round(num('#bl')*num('#sp')/100*12)}</b> ${S.lang=='ar'?'جنيه':'EGP'}`},
+wf(){const w=D.w[$('#ws').value];S.calc=1;sv();$('#wo').innerHTML=`${t('wr')} <b>${w[2]}</b> ${t('L')} ≈ ${Math.round(w[2]/1.5)} ${t('wb')}`},
+cls(){const n=$('#cn').value.trim(),v=num('#cv');if(n&&v>=0){S.cls.push({n,v});sv();R()}},
+ch(){const q=$('#ci').value.trim();if(!q)return;const f=D.ans.find(a=>a[0].test(q));S.chat.push({u:1,x:q.replace(/</g,'&lt;')},{x:e(f?f[1]:D.dn)});S.chat=S.chat.slice(-8);sv();R()},
+share(){const w=[0,1,2,3,4,5,6].map(val),tx=`💧 ${t('rp')}\n${t('tot')}: ${w.reduce((a,b)=>a+b)} ${t('L')}\n${t('ud')}: ${w.filter(v=>v>0&&v<=S.goal).length}/7\n© Gerges Mina`;
+if(navigator.share)navigator.share({text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>alert(t('cp')))},
+reset(){if(confirm(t('cf'))){localStorage.removeItem('qatra');location.reload()}}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
+R();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
