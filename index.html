@@ -31,13 +31,16 @@ label{display:block;font-size:13px;color:var(--m);margin-top:8px}
 .chat p{margin:6px 0;padding:8px 12px;border-radius:12px;background:var(--bg);line-height:1.7}.chat p.u{background:var(--aq);color:#06222c}
 footer{text-align:center;margin-top:22px;font-size:13px;color:var(--m)}.k{background:none;text-decoration:underline;color:var(--m)}
 :focus-visible{outline:3px solid var(--aq);outline-offset:2px}
+svg.z{width:100%;height:auto;display:block;margin-top:10px}
+@keyframes pz{from{opacity:.35}to{opacity:1}}.pz{animation:pz 1s infinite alternate}
+@media(prefers-reduced-motion:reduce){.pz{animation:none}}
 </style></head><body><main>
 <header><h1>💧 <span id="ti"></span></h1><button class="l" data-a="lang" id="lb"></button></header>
 <div id="v"></div>
 <footer>© 2026 Gerges Mina<br><button class="k" data-a="reset" id="rs"></button></footer></main>
 <nav id="nv"></nav>
 <script>
-const D={app:['قطرة','Qatra'],h:['الرئيسية','Home'],lk:['التسريب','Leaks'],cl:['حاسبات','Tools'],pl:['إنجازاتي','Play'],ln:['تعلّم','Learn'],
+const D={app:['قطرة','Qatra'],h:['الرئيسية','Home'],lk:['التسريب','Leaks'],cl:['حاسبات','Tools'],pl:['إنجازاتي','Play'],ln:['تعلّم','Learn'],zt:['حساسات','Sensors'],
 L:['لتر','L'],add:['سجّل استهلاكك','Log usage'],ab:['إضافة','Add'],sv:['حفظ','Save'],am:['كمية باللتر','Liters'],
 mr:['قراءة العداد (م³)','Meter reading (m³)'],mrn:['أدخل قراءة العداد، والفرق عن القراءة السابقة يتسجل تلقائياً.','Enter your meter reading; the change since last reading is logged.'],
 goal:['الهدف اليومي (لتر)','Daily goal (L)'],mem:['عدد أفراد الأسرة','Household members'],
@@ -63,13 +66,13 @@ tip:['نصيحة اليوم','Tip of the day'],
 bk:['رجوع','Back'],
 gd:[[['📌 المشكلة','📌 The problem'],[['مصر بتعتمد على النيل في أغلب مياهها، ونصيب الفرد بيقل كل سنة. وحنفية بتنقط ممكن تضيّع أكتر من 20 لتر في اليوم، وأغلب الناس بتكتشف التسريب لما الفاتورة تيجي عالية.','Egypt relies on the Nile for most of its water and the per-person share keeps falling. A dripping tap can waste 20+ litres a day, and most people only notice when the bill arrives.']]],
 [['💡 فكرة قطرة','💡 The idea'],[['قطرة تطبيق بسيط بيخليك تشوف استهلاك مياه بيتك وتفهمه وتتحكم فيه، من غير أجهزة ولا حساسات.','Qatra lets you see, understand and control your home water use, with no devices or sensors.'],['👁 <b>رؤية:</b> سجّل استهلاكك في ثواني.','👁 <b>See:</b> log your use in seconds.'],['🔔 <b>تنبيه:</b> يظهر لك لو الاستهلاك زاد فجأة.','🔔 <b>Alert:</b> get warned when use suddenly rises.'],['💰 <b>توفير:</b> نصايح وحاسبات بالجنيه.','💰 <b>Save:</b> tips and money calculators.'],['🏆 <b>تحفيز:</b> نقاط وشارات وشجرة بتكبر.','🏆 <b>Motivation:</b> points, badges and a growing tree.']]],
-[['⭐ المميزات','⭐ Features'],[['💧 <b>لوحة المتابعة:</b> تسجيل بأزرار سريعة أو بقراءة العداد، ورسم بياني 7 أو 30 يوم، ومقارنة بمتوسط الأسرة المصرية.','💧 <b>Dashboard:</b> quick log or meter reading, a 7/30-day chart, and a comparison with the average Egyptian household.'],['🔍 <b>كاشف التسريب:</b> اختبار العداد الثابت، وتنبيه الزيادة المفاجئة، وفاحص الأماكن.','🔍 <b>Leak detector:</b> fixed-meter test, sudden-rise alert, and a place-by-place checklist.'],['🧮 <b>حاسبات:</b> البصمة المائية، وحاسبة الفلوس، و«لو عملت كده؟».','🧮 <b>Tools:</b> water footprint, money calculator, and “what if?”.'],['🏆 <b>لعب وتحفيز:</b> نقاط ومستويات وشارات وشجرة.','🏆 <b>Play:</b> points, levels, badges and a tree.'],['🏫 <b>وضع المدرسة:</b> تحدي بين الفصول بقائمة مرتبة وميداليات.','🏫 <b>School mode:</b> a class challenge with a ranked list and medals.'],['🤖 <b>مساعد قطرة:</b> بيجاوب على أسئلتك عن الفاتورة والتسريب والتوفير.','🤖 <b>Qatra helper:</b> answers questions about bills, leaks and saving.'],['🌍 <b>عربي / English</b> بزر واحد، وبيشتغل أوفلاين.','🌍 <b>Arabic / English</b> with one button, and it works offline.']]],
+[['⭐ المميزات','⭐ Features'],[['💧 <b>لوحة المتابعة:</b> تسجيل بأزرار سريعة أو بقراءة العداد، ورسم بياني 7 أو 30 يوم، ومقارنة بمتوسط الأسرة المصرية.','💧 <b>Dashboard:</b> quick log or meter reading, a 7/30-day chart, and a comparison with the average Egyptian household.'],['🔍 <b>كاشف التسريب:</b> اختبار العداد الثابت، وتنبيه الزيادة المفاجئة، وفاحص الأماكن.','🔍 <b>Leak detector:</b> fixed-meter test, sudden-rise alert, and a place-by-place checklist.'],['🔌 <b>الحساسات:</b> تحديد مكان التسريب ومصدره، وقفل المياه عن بعد، مع شرح التركيب.','🔌 <b>Sensors:</b> find where a leak is and where it comes from, shut the water off remotely, with install steps.'],['🧮 <b>حاسبات:</b> البصمة المائية، وحاسبة الفلوس، و«لو عملت كده؟».','🧮 <b>Tools:</b> water footprint, money calculator, and “what if?”.'],['🏆 <b>لعب وتحفيز:</b> نقاط ومستويات وشارات وشجرة.','🏆 <b>Play:</b> points, levels, badges and a tree.'],['🏫 <b>وضع المدرسة:</b> تحدي بين الفصول بقائمة مرتبة وميداليات.','🏫 <b>School mode:</b> a class challenge with a ranked list and medals.'],['🤖 <b>مساعد قطرة:</b> بيجاوب على أسئلتك عن الفاتورة والتسريب والتوفير.','🤖 <b>Qatra helper:</b> answers questions about bills, leaks and saving.'],['🌍 <b>عربي / English</b> بزر واحد، وبيشتغل أوفلاين.','🌍 <b>Arabic / English</b> with one button, and it works offline.']]],
 [['🚀 إزاي تستخدمه؟','🚀 How to use it'],[['1) اضبط هدفك وعدد أفراد أسرتك من الرئيسية.','1) Set your goal and household size on Home.'],['2) سجّل استهلاكك بالأزرار السريعة أو بقراءة العداد.','2) Log your use with quick buttons or a meter reading.'],['3) راقب القطرة والرسم البياني.','3) Watch the drop and the chart.'],['4) لو ظهر تنبيه، اعمل اختبار التسريب.','4) If an alert appears, run the leak test.'],['5) جرّب الحاسبات لتعرف بصمتك وكام هتوفر.','5) Try the tools to see your footprint and savings.'],['6) اجمع النقاط وشارك التقرير الأسبوعي.','6) Collect points and share the weekly report.']]],
 [['📲 ثبّته كتطبيق','📲 Install it as an app'],[['<b>أندرويد (Chrome):</b> النقط التلاتة ⋮ ← Install and create shortcut ← Install.','<b>Android (Chrome):</b> the ⋮ menu → Install and create shortcut → Install.'],['<b>آيفون (Safari):</b> المشاركة ← Add to Home Screen.','<b>iPhone (Safari):</b> Share → Add to Home Screen.'],['هتلاقي أيقونة قطرة على الشاشة الرئيسية وبتفتح ملء الشاشة.','You will find the Qatra icon on your home screen, opening full screen.']]],
 [['🌱 الأثر المتوقع (تقديري)','🌱 Expected impact (estimate)'],[['قفل الحنفية وقت تنظيف الأسنان: حوالي 600 لتر/شهر (400 زجاجة مياه).','Tap off while brushing: about 600 L/month (400 water bottles).'],['إصلاح حنفية بتنقط: حوالي 300 لتر/شهر.','Fixing a dripping tap: about 300 L/month.'],['دش أقصر بدقيقتين: حوالي 540 لتر/شهر.','A 2-minute shorter shower: about 540 L/month.'],['غسالة بحمولة كاملة: حوالي 400 لتر/شهر.','Full washing-machine loads: about 400 L/month.']]]],
 
 hw:['كيف يشتغل التطبيق؟','How does the app work?'],pdfb:['📖 اقرأ الشرح الكامل','📖 Read the full guide'],
-hs:[['💧 <b>الرئيسية:</b> سجّل استهلاكك بالأزرار السريعة أو بقراءة العداد، وشوف القطرة والرسم البياني.','💧 <b>Home:</b> log usage with quick buttons or a meter reading, and watch the drop and chart.'],['🔍 <b>التسريب:</b> اقفل كل الحنفيات وسجّل قراءتين بينهم 30 دقيقة. لو العداد اتحرك فيه تسريب.','🔍 <b>Leaks:</b> close all taps and take two readings 30 min apart. If the meter moved, there is a leak.'],['🧮 <b>حاسبات:</b> اعرف بصمتك المائية وكام جنيه ممكن توفّر.','🧮 <b>Tools:</b> find your water footprint and how much money you can save.'],['🏆 <b>إنجازاتي:</b> نقاط وشارات وشجرة بتكبر، وتحدي بين الفصول.','🏆 <b>Play:</b> points, badges, a growing tree, and a class challenge.'],['📚 <b>تعلّم:</b> نصيحة اليوم ومساعد قطرة للإجابة على أسئلتك.','📚 <b>Learn:</b> the daily tip and the Qatra helper for your questions.']],
+hs:[['💧 <b>الرئيسية:</b> سجّل استهلاكك بالأزرار السريعة أو بقراءة العداد، وشوف القطرة والرسم البياني.','💧 <b>Home:</b> log usage with quick buttons or a meter reading, and watch the drop and chart.'],['🔍 <b>التسريب:</b> اقفل كل الحنفيات وسجّل قراءتين بينهم 30 دقيقة. لو العداد اتحرك فيه تسريب.','🔍 <b>Leaks:</b> close all taps and take two readings 30 min apart. If the meter moved, there is a leak.'],['🔌 <b>حساسات:</b> جرّب كشف مكان التسريب ومصدره وقفل المياه عن بعد.','🔌 <b>Sensors:</b> try finding a leak\u2019s place and source, and shutting the water off remotely.'],['🧮 <b>حاسبات:</b> اعرف بصمتك المائية وكام جنيه ممكن توفّر.','🧮 <b>Tools:</b> find your water footprint and how much money you can save.'],['🏆 <b>إنجازاتي:</b> نقاط وشارات وشجرة بتكبر، وتحدي بين الفصول.','🏆 <b>Play:</b> points, badges, a growing tree, and a class challenge.'],['📚 <b>تعلّم:</b> نصيحة اليوم ومساعد قطرة للإجابة على أسئلتك.','📚 <b>Learn:</b> the daily tip and the Qatra helper for your questions.']],
 
 tips:[['قفل الحنفية وقت تنظيف الأسنان يوفر نحو 10 لتر.','Turning off the tap while brushing saves about 10 L.'],['تسريب بسيط قد يضيّع أكثر من 20 لتر يومياً.','A small leak can waste 20+ L a day.'],['شغّل الغسالة بحمولة كاملة فقط.','Run the washing machine full only.'],['دش 5 دقايق أوفر من البانيو.','A 5-minute shower beats a bath.'],['اسقِ النباتات بدري أو بليل لتقليل التبخر.','Water plants early or late to cut evaporation.']],
 nl:['مصر والنيل','Egypt & the Nile'],nf:['مصر بتعتمد على النيل في أغلب مياهها، وحصتها حوالي 55.5 مليار م³ في السنة، ونصيب الفرد بيقل مع زيادة السكان. كل لتر بنوفره بيفرق. (أرقام تقريبية)','Egypt relies on the Nile for most of its water (share ≈ 55.5 billion m³/year) and per-person share keeps falling as population grows. Every litre counts. (Approximate figures)'],
@@ -79,10 +82,34 @@ dn:['مش فاهم سؤالك، جرّب: الفاتورة، التسريب، ا
 sh:['شارك تقرير الأسبوع','Share weekly report'],rp:['تقرير قطرة الأسبوعي','Qatra weekly report'],tot:['إجمالي','Total'],ud:['أيام تحت الهدف','Days under goal'],
 cf:['مسح كل البيانات؟','Clear all data?'],rs:['مسح كل البيانات','Clear all data'],cp:['تم نسخ التقرير','Report copied'],
 q:[['دش',60,'Shower'],['أطباق',20,'Dishes'],['غسالة',70,'Laundry'],['سيفون',9,'Flush'],['وضوء',6,'Wudu'],['ري نباتات',15,'Plants']]};
+const Z={ti:['اكشف التسريب بالحساسات','Find leaks with sensors'],
+in:['اختار حالة وشوف التطبيق بيحدد التسريب فين وجاي منين، وبيقفل المياه عن بعد. القراءات هنا تجريبية (محاكاة)، ومع الحساسات الحقيقية هتيجي تلقائي.','Pick a case and see how the app finds where a leak is and where it comes from, then shuts the water off remotely. Readings here are simulated; with real sensors they arrive automatically.'],
+cs:[['مفيش تسريب','No leak'],['تحت حوض المطبخ','Under kitchen sink'],['خرطوم الغسالة','Washer hose'],['ماسورة مخفية في حيطة الحمام','Hidden pipe in bathroom wall'],['ماسورة مخفية قبل الفروع','Hidden pipe before branches']],
+rk:['المطبخ','Kitchen'],rb:['الحمام','Bathroom'],rl:['الغسالة','Washer'],
+no:['✔ مفيش تسريب. كله طبيعي.','✔ No leak. All normal.'],noe:['مفيش مياه بتتحرك والكل مش بيستخدم مياه.','No water is moving and nobody is using water.'],
+bad:['⚠️ فيه تسريب!','⚠️ Leak detected!'],wh:['فين؟','Where?'],fr:['جاي منين؟','From where?'],e:['الدليل','Evidence'],
+w1:['في {r} (الأرض مبلولة)','In the {r} (floor is wet)'],
+f1:['من الفرع اللي بيغذي {r}، والمياه ظاهرة على الأرض.','From the branch feeding the {r}; water shows on the floor.'],
+e1:['حساس البلل في {r} اشتغل، وتدفق الفرع {x} لتر/د والكل مش بيستخدم مياه.','The {r} wet sensor triggered, branch flow is {x} L/min and nobody is using water.'],
+w2:['جوه ماسورة {r} (مش ظاهر)','Inside the {r} pipe (hidden)'],
+f2:['من الماسورة نفسها في فرع {r}. مفيش بلل ظاهر، يعني تسريب مخفي في الحيطة أو الأرض.','From the pipe itself on the {r} branch. No visible wetness: a hidden leak in a wall or floor.'],
+e2:['تدفق الفرع {x} لتر/د من غير استخدام ومن غير بلل.','Branch flow is {x} L/min with no usage and no wetness.'],
+w3:['في الخط الرئيسي قبل الفروع','On the main line before the branches'],
+f3:['من الماسورة اللي بين حساس التدفق الرئيسي وأول فرع.','From the pipe between the main flow sensor and the first branch.'],
+e3:['التدفق الرئيسي {x} لتر/د لكن كل الفروع صفر.','Main flow is {x} L/min but every branch reads zero.'],
+cl:['🔒 المياه مقفولة. التسريب وقف.','🔒 Water is shut off. The leak stopped.'],cle:['الصمام الكهربائي اتقفل والتدفق صفر.','The solenoid valve is closed and flow is zero.'],
+vc:['اقفل المياه دلوقتي','Shut off water now'],vo:['افتح المياه','Turn water on'],
+lg:['🟩 صمام مفتوح · 🟥 صمام مقفول · 🟦 حساس تدفق (لتر/د) · 🟧 حساس بلل','🟩 open valve · 🟥 closed valve · 🟦 flow sensor (L/min) · 🟧 wet sensor'],
+aih:['إزاي بيعرف؟ (الذكاء الاصطناعي)','How does it know? (AI)'],
+ai:[['🧠 بيتعلم الأسرة بتستخدم المياه إمتى عادةً (الصبح والمساء)، وأي تدفق وقت الهدوء يعتبر مشبوه.','🧠 It learns when the family normally uses water (morning, evening); any flow during quiet time is suspicious.'],['💧 لو حساس البلل في غرفة اشتغل، يبقى التسريب في الغرفة دي.','💧 If a room\u2019s wet sensor triggers, the leak is in that room.'],['🔎 لو فرع فيه تدفق من غير بلل، يبقى التسريب مخفي جوه ماسورة الفرع ده.','🔎 If a branch has flow but no wetness, the leak is hidden inside that branch\u2019s pipe.'],['📍 لو التدفق الرئيسي موجود والفروع كلها صفر، يبقى التسريب في الخط الرئيسي قبل الفروع.','📍 If main flow exists but every branch is zero, the leak is on the main line before the branches.']],
+hwh:['إيه اللي هنركّبه؟','What do we install?'],
+hw:[['<b>حساس تدفق رئيسي</b> على الماسورة الرئيسية بعد المحبس.','<b>Main flow sensor</b> on the main pipe after the valve.'],['<b>حساس تدفق لكل فرع</b> (مطبخ، حمام، غسالة) وده اللي بيحدد الفرع المسرّب.','<b>A flow sensor per branch</b> (kitchen, bathroom, washer); it pinpoints the leaking branch.'],['<b>حساس بلل</b> على الأرض تحت الحوض والغسالة والسخان.','<b>Wet sensor</b> on the floor under the sink, washer and heater.'],['<b>صمام كهربائي (Solenoid Valve)</b> على الماسورة الرئيسية، بيقفل المياه بأمر من التطبيق.','<b>Solenoid valve</b> on the main pipe; it closes the water when the app says so.'],['<b>لوحة ESP32</b> بتجمع القراءات وتبعتها بالواي فاي، وبتشغّل الصمام عن طريق ريلاي.','<b>ESP32 board</b> collects readings, sends them over Wi-Fi and drives the valve through a relay.']],
+sth:['خطوات التركيب','Installation steps'],
+st:[['1) اقفل المحبس اليدوي الرئيسي.','1) Close the manual main valve.'],['2) ركّب الصمام الكهربائي وبعده حساس التدفق الرئيسي، والسهم في اتجاه المياه.','2) Install the solenoid valve, then the main flow sensor after it, arrow following the water.'],['3) ركّب حساس تدفق صغير في بداية كل فرع.','3) Install a small flow sensor at the start of each branch.'],['4) حط حساسات البلل على الأرض تحت الحوض والغسالة والسخان.','4) Place wet sensors on the floor under the sink, washer and heater.'],['5) وصّل الكل بلوحة ESP32 وشغّلها بشاحن موبايل.','5) Connect everything to the ESP32 and power it with a phone charger.'],['6) اربط اللوحة بالواي فاي وأضف الأجهزة في التطبيق، وبعدها افتح المحبس.','6) Join the board to Wi-Fi, add the devices in the app, then open the main valve.']]};
 const $=s=>document.querySelector(s);let S;try{S=JSON.parse(localStorage.getItem('qatra'))}catch(e){}
-S=Object.assign({lang:'ar',goal:600,n:4,log:{},tab:'h',range:7,leak:null,lres:'',badges:{},cls:[],school:'',nl:0,calc:0,chat:[],ms:null},S||{});
+S=Object.assign({lang:'ar',goal:600,n:4,log:{},tab:'h',range:7,leak:null,lres:'',badges:{},cls:[],school:'',nl:0,calc:0,chat:[],ms:null,zc:0,zv:0},S||{});
 const sv=()=>{try{localStorage.setItem('qatra',JSON.stringify(S))}catch(e){}};
-const I=()=>S.lang=='ar'?0:1,t=k=>D[k][I()],e=a=>a[I()];
+const I=()=>S.lang=='ar'?0:1,t=k=>D[k][I()],e=a=>a[I()],z=k=>Z[k][I()];
 const dk=o=>{const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);d.setDate(d.getDate()-o);return d.toISOString().slice(0,10)};
 const val=o=>S.log[dk(o)]||0,tv=()=>val(0);
 const under=()=>Object.values(S.log).filter(v=>v>0&&v<=S.goal).length;
@@ -124,9 +151,29 @@ ${sc.map((c,i)=>`<p style="margin:8px 0">${['🥇','🥈','🥉'][i]||'▫️'} 
 g(){return`<div class="c"><button class="go" data-a="gd" data-v="0">${t('bk')}</button><h1 style="margin-top:12px;font-size:22px">💧 ${t('app')}</h1><p class="m" style="margin:4px 0 0">${S.lang=='ar'?'ما هو التطبيق وما فائدته؟':'What is the app and why use it?'}</p></div>${D.gd.map(s=>`<div class="c"><h2>${e(s[0])}</h2>${s[1].map(x=>`<p class="m" style="margin:0 0 8px">${e(x)}</p>`).join('')}</div>`).join('')}<div class="c" style="text-align:center"><h2>${S.lang=='ar'?'كل قطرة بتتوفّر بتفرق 💧':'Every saved drop counts 💧'}</h2><p class="m" style="margin:0">© Gerges Mina 2026</p></div><div class="c"><button class="go" data-a="gd" data-v="0">${t('bk')}</button></div>`},
 k(){return`<div class="c"><h2>📖 ${t('hw')}</h2>${D.hs.map(x=>`<p class="m" style="margin:0 0 8px">${e(x)}</p>`).join('')}<button class="go" data-a="gd" data-v="1" style="margin-top:4px">${t('pdfb')}</button></div><div class="c"><h2>💡 ${t('tip')}</h2><p class="m" style="margin:0;font-size:16px">${e(D.tips[new Date().getDate()%5])}</p></div>
 <div class="c"><h2>🌍 ${t('nl')}</h2><p class="m" style="margin:0">${t('nf')}</p></div>
-<div class="c chat"><h2>🤖 ${t('as')}</h2>${S.chat.map(m=>`<p class="${m.u?'u':''}">${m.x}</p>`).join('')}<div class="r"><input id="ci" placeholder="${t('ap')}"><button class="go" data-a="ch">${t('ab')}</button></div></div>`}};
-const T=[['h','💧'],['l','🔍'],['c','🧮'],['p','🏆'],['k','📚']];
-const tabN={h:'h',l:'lk',c:'cl',p:'pl',k:'ln'};
+<div class="c chat"><h2>🤖 ${t('as')}</h2>${S.chat.map(m=>`<p class="${m.u?'u':''}">${m.x}</p>`).join('')}<div class="r"><input id="ci" placeholder="${t('ap')}"><button class="go" data-a="ch">${t('ab')}</button></div></div>`},
+s(){const c=S.zc,cl=S.zv,O=[{m:0,k:0,b:0,l:0,w:''},{m:3,k:3,b:0,l:0,w:'k'},{m:5,k:0,b:0,l:5,w:'l'},{m:4,k:0,b:4,l:0,w:''},{m:4,k:0,b:0,l:0,w:''}][c],
+r=cl?{m:0,k:0,b:0,l:0,w:O.w}:O,nm={k:z('rk'),b:z('rb'),l:z('rl')},rep=(s,n,x)=>s.replace('{r}',n).replace('{x}',x);
+let d;
+if(cl)d={c:'ok',h:z('cl'),rows:[[z('e'),z('cle')]]};
+else if(!O.m)d={c:'ok',h:z('no'),rows:[[z('e'),z('noe')]]};
+else if(O.w)d={c:'',loc:O.w,h:z('bad'),rows:[[z('wh'),rep(z('w1'),nm[O.w])],[z('fr'),rep(z('f1'),nm[O.w])],[z('e'),rep(z('e1'),nm[O.w],O[O.w])]]};
+else{const k=['k','b','l'].find(x=>O[x]>0);
+d=k?{c:'',loc:k,hid:1,h:z('bad'),rows:[[z('wh'),rep(z('w2'),nm[k])],[z('fr'),rep(z('f2'),nm[k])],[z('e'),rep(z('e2'),'',O[k])]]}
+:{c:'',main:1,h:z('bad'),rows:[[z('wh'),z('w3')],[z('fr'),z('f3')],[z('e'),rep(z('e3'),'',O.m)]]}}
+const rx={k:6,b:126,l:246},bx={k:95,b:180,l:300},cx={k:60,b:180,l:300};let s='';
+for(const k of['k','b','l']){const hot=d.loc==k&&!d.hid,wet=r.w==k,bad=d.loc==k&&d.hid;
+s+=`<rect x="${rx[k]}" y="8" width="108" height="110" rx="12" stroke-width="2" style="fill:${hot?'#E4572E22':'var(--bg)'};stroke:${hot?'var(--w)':'var(--ln)'}"/><text x="${cx[k]}" y="28" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--ink)">${nm[k]}</text>${wet?`<text x="${cx[k]}" y="74" text-anchor="middle" font-size="22">💧</text>`:''}<circle cx="${cx[k]}" cy="98" r="9" ${wet?'class="pz"':''} style="fill:${wet?'var(--w)':'#f4a261'}"/><rect x="${bx[k]-5}" y="118" width="10" height="92" ${bad?'class="pz"':''} style="fill:${bad?'var(--w)':'var(--m)'}"/><rect x="${bx[k]-19}" y="150" width="38" height="22" rx="6" style="fill:var(--aq)"/><text x="${bx[k]}" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#06222c">${r[k]}</text>`}
+s+=`<rect x="6" y="210" width="348" height="10" style="fill:var(--m)"/>${d.main?'<rect x="62" y="210" width="33" height="10" class="pz" style="fill:var(--w)"/>':''}<rect x="6" y="200" width="16" height="30" rx="4" style="fill:${cl?'#E4572E':'#2e9e6a'}"/><rect x="26" y="198" width="36" height="24" rx="6" style="fill:var(--aq)"/><text x="44" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#06222c">${r.m}</text>`;
+return`<div class="c"><h2>🔌 ${z('ti')}</h2><p class="m">${z('in')}</p>
+<div class="g">${Z.cs.map((x,i)=>`<button class="a" style="${c==i?'border-color:var(--aq);font-weight:700':''}" data-a="zc" data-v="${i}">${e(x)}</button>`).join('')}</div>
+<svg class="z" viewBox="0 0 360 236" role="img" aria-label="${z('ti')}">${s}</svg><p class="m" style="font-size:12px;margin:4px 0 0">${z('lg')}</p>
+<div class="al ${d.c}"><b style="font-size:17px">${d.h}</b>${d.rows.map(x=>`<div><b>${x[0]}</b> ${x[1]}</div>`).join('')}</div>
+<div class="r"><button class="go" style="flex:1;${cl?'':'background:var(--w);color:#fff'}" data-a="zv">${cl?z('vo'):z('vc')}</button></div></div>
+<div class="c"><h2>🤖 ${z('aih')}</h2>${Z.ai.map(x=>`<p class="m" style="margin:0 0 8px">${e(x)}</p>`).join('')}</div>
+<div class="c"><h2>🛠 ${z('hwh')}</h2>${Z.hw.map(x=>`<p class="m" style="margin:0 0 8px">${e(x)}</p>`).join('')}<h2 style="margin-top:12px">${z('sth')}</h2>${Z.st.map(x=>`<p class="m" style="margin:0 0 6px">${e(x)}</p>`).join('')}</div>`}};
+const T=[['h','💧'],['l','🔍'],['s','🔌'],['c','🧮'],['p','🏆'],['k','📚']];
+const tabN={h:'h',l:'lk',s:'zt',c:'cl',p:'pl',k:'ln'};
 let GD=0;
 function R(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=='ar'?'rtl':'ltr';
 $('#ti').textContent=t('app');$('#lb').textContent=S.lang=='ar'?'English':'عربي';$('#rs').textContent=t('rs');
@@ -138,6 +185,7 @@ goal(){if(num('#go')>=10){S.goal=num('#go');sv();R()}},mem(){if(num('#me')>=1){S
 meter(){const v=num('#mt');if(!(v>0))return;if(S.ms!=null&&v>S.ms)add((v-S.ms)*1000);S.ms=v;sv();R()},
 l1(){const v=num('#l1');if(v>0){S.leak=v;S.lres='';sv();R()}},
 l2(){const v=num('#l2');if(!(v>0))return;S.lres=v>S.leak?'bad':'ok';if(S.lres=='ok')S.badges.leak=1;S.leak=null;sv();R()},
+zc(v){S.zc=+v;S.zv=0;sv();R()},zv(){S.zv=S.zv?0:1;sv();R()},
 fp(){const a=[...document.querySelectorAll('.fi')].map(x=>+x.value||0),l=Math.round(a[0]*a[1]*9+a[2]*9+a[3]*20+a[4]*70/7+10);S.calc=1;sv();$('#fo').innerHTML=`${t('fr')} <b>${l}</b> ${t('L')} · ${l*30} ${t('L')}/30`},
 mn(){S.calc=1;sv();$('#mo2').innerHTML=`${t('mres')} <b>${Math.round(num('#bl')*num('#sp')/100*12)}</b> ${S.lang=='ar'?'جنيه':'EGP'}`},
 wf(){const w=D.w[$('#ws').value];S.calc=1;sv();$('#wo').innerHTML=`${t('wr')} <b>${w[2]}</b> ${t('L')} ≈ ${Math.round(w[2]/1.5)} ${t('wb')}`},
