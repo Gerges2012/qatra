@@ -1,5 +1,5 @@
-const CACHE = 'qatra-v6';
-const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'qatra-v7';
+const FILES = ['./', 'index.html', 'qatra-live.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
