@@ -176,23 +176,6 @@ return card()+`<div class="c"><h2>🔌 ${z('ti')}</h2><p class="m">${z('in')}</p
 const T=[['h','💧'],['l','🔍'],['s','🔌'],['c','🧮'],['p','🏆'],['k','📚']];
 const tabN={h:'h',l:'lk',s:'zt',c:'cl',p:'pl',k:'ln'};
 let GD=0;
-/* ===== Push notifications ===== */
-const PW='https://qatra-push.minag1476.workers.dev',PK='BFins_8eEbVZB4kf5VTFYiZTJxUdZS-nWhLdBIInoyqCC63dtqj1zNEPUwcGb5xrHKZu-E4FkK5n6vgsVqZR7Q4';
-const u8=b=>{b=(b+'='.repeat((4-b.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/');const r=atob(b);return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
-async function pushOn(ask){
- try{
-  if(!S.dev||!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))return 'unsupported';
-  if(Notification.permission==='denied')return 'denied';
-  if(Notification.permission!=='granted'){if(!ask)return 'ask';if(await Notification.requestPermission()!=='granted')return 'denied'}
-  const reg=await navigator.serviceWorker.ready;
-  let sub=await reg.pushManager.getSubscription();
-  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(PK)});
-  const c=await caches.open('qatra-meta');await c.put('/dev',new Response(S.dev));
-  const r=await fetch(PW+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({dev:S.dev,sub:sub.toJSON()})});
-  return r.ok?'ok':'fail';
- }catch(x){return 'fail'}
-}
-
 /* ===== Live ESP32 link: MQTT over WebSocket (public broker) ===== */
 const BR=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 let ws,LV=null,ST=0,bi=0,rt,pg,lk='';
@@ -234,7 +217,7 @@ meter(){const v=num('#mt');if(!(v>0))return;if(S.ms!=null&&v>S.ms)add((v-S.ms)*1
 l1(){const v=num('#l1');if(v>0){S.leak=v;S.lres='';sv();R()}},
 l2(){const v=num('#l2');if(!(v>0))return;S.lres=v>S.leak?'bad':'ok';if(S.lres=='ok')S.badges.leak=1;S.leak=null;sv();R()},
 zc(v){S.zc=+v;S.zv=0;sv();R()},zv(){const l=qLive();if(l)pub(l.cl?'open':'close');else{S.zv=S.zv?0:1;sv();R()}},
-dev(){const v=$('#dc').value.trim().replace(/[^\w-]/g,'');if(v.length<4)return;S.dev=v;S.on=1;sv();LV=null;bi=0;mq();R();pushOn(1).then(r=>{if(r=='ok')alert(S.lang=='ar'?'تم تفعيل الإشعارات ✅':'Notifications enabled ✅');else if(r=='denied')alert(S.lang=='ar'?'الإشعارات مقفولة من إعدادات المتصفح':'Notifications are blocked in browser settings');else if(r=='unsupported')alert(S.lang=='ar'?'الإشعارات مش مدعومة هنا. على الآيفون ضيف الموقع للشاشة الرئيسية':'Push not supported here. On iPhone, add to Home Screen first')})},
+dev(){const v=$('#dc').value.trim().replace(/[^\w-]/g,'');if(v.length<4)return;S.dev=v;S.on=1;sv();LV=null;bi=0;mq();R()},
 off(){S.on=0;sv();drop();LV=null;R()},
 fp(){const a=[...document.querySelectorAll('.fi')].map(x=>+x.value||0),l=Math.round(a[0]*a[1]*9+a[2]*9+a[3]*20+a[4]*70/7+10);S.calc=1;sv();$('#fo').innerHTML=`${t('fr')} <b>${l}</b> ${t('L')} · ${l*30} ${t('L')}/30`},
 mn(){S.calc=1;sv();$('#mo2').innerHTML=`${t('mres')} <b>${Math.round(num('#bl')*num('#sp')/100*12)}</b> ${S.lang=='ar'?'جنيه':'EGP'}`},
@@ -245,5 +228,5 @@ share(){const w=[0,1,2,3,4,5,6].map(val),tx=`💧 ${t('rp')}\n${t('tot')}: ${w.r
 if(navigator.share)navigator.share({text:tx}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(tx).then(()=>alert(t('cp')))},
 reset(){if(confirm(t('cf'))){localStorage.removeItem('qatra');location.reload()}}};
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.v)});
-R();if(S.on){mq();pushOn(0)}setInterval(ui,2000);if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+R();if(S.on){mq()}setInterval(ui,2000);if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script></body></html>
